@@ -1,0 +1,5 @@
+{"response": {"total_count": 3, "games": [
+ {"appid": 1145360, "name": "Hades", "playtime_2weeks": 45, "playtime_forever": 3000, "img_icon_url": "abc"},
+ {"appid": 367520, "name": "Hollow Knight", "playtime_2weeks": 192, "playtime_forever": 5000, "img_icon_url": "def"},
+ {"appid": 1235140, "name": "Yakuza: Like a Dragon", "playtime_2weeks": 30, "playtime_forever": 900, "img_icon_url": "ghi"}
+]}}
