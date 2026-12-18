@@ -14,7 +14,8 @@ ASSETS = REPO / "assets"
 BUILD = REPO / "scripts" / "build_assets.py"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 EXPECTED = ["title.svg", "intro.svg", "quests.svg", "inventory.svg",
-            "shelf.svg", "footer.svg", "divider.svg"]
+            "shelf.svg", "footer.svg", "divider.svg",
+            "btn-linkedin.svg", "btn-email.svg", "btn-spotify.svg", "btn-steam.svg"]
 ALLOWED_URIS = {"http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"}
 
 
@@ -128,6 +129,15 @@ def test_shelf_names_every_game():
 
 def test_footer_says_thanks():
     assert "thanks for visiting ~ have a cup of tea" in _title("footer.svg")
+
+
+@pytest.mark.parametrize("name,label,color", [
+    ("btn-linkedin.svg", "LINKEDIN", "#A3C585"), ("btn-email.svg", "EMAIL", "#FF8FAB"),
+    ("btn-spotify.svg", "SPOTIFY", "#39C5BB"), ("btn-steam.svg", "STEAM", "#FF4D6D"),
+])
+def test_buttons_have_label_and_palette_border(name, label, color):
+    assert _title(name) == f"{label} link button"
+    assert color.lower() in _text(name).lower()
 
 
 def _build(out: Path, cwd: Path) -> None:

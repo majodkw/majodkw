@@ -342,6 +342,23 @@ def build_divider() -> str:
     return canvas(W, h, "".join(parts), SCALE, "grass and flowers")
 
 
+# ---------- link buttons ----------
+
+BUTTONS = {
+    "btn-linkedin.svg": ("LINKEDIN", MATCHA),
+    "btn-email.svg": ("EMAIL", PINK),
+    "btn-spotify.svg": ("SPOTIFY", MIKU),
+    "btn-steam.svg": ("STEAM", RED_SOFT),
+}
+
+
+def build_button(label: str, border: str) -> str:
+    w, h = text_width(label) + 20, 17
+    body = (window(0, 0, w - 1, h - 1, border)
+            + text(label, (w - text_width(label)) // 2, 5, TEXT))
+    return canvas(w, h, body, SCALE, f"{label} link button")
+
+
 SCENES = {
     "title.svg": build_title,
     "intro.svg": build_intro,
@@ -350,6 +367,7 @@ SCENES = {
     "shelf.svg": build_shelf,
     "footer.svg": build_footer,
     "divider.svg": build_divider,
+    **{name: (lambda l=label, c=color: build_button(l, c)) for name, (label, color) in BUTTONS.items()},
 }
 
 
