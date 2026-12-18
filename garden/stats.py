@@ -57,7 +57,7 @@ def render_streak(current: int, longest: int, total: int) -> str:
         f'<text x="20" y="108" font-size="56" font-weight="700" fill="{RED}">{current}</text>'
         f'<text x="20" y="130" font-size="11" fill="{MATCHA}">current</text>'
         + stat(200, "longest", longest)
-        + stat(285, "this year", total)
+        + stat(285, "past year", total)
     )
     return card(380, 150, body, "growing season 🔥")
 

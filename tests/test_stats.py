@@ -92,7 +92,7 @@ def test_render_streak():
     svg = render_streak(7, 12, 345)
     ElementTree.fromstring(svg)
     assert "growing season" in svg
-    for s in ("current", "longest", "this year", ">7<", ">12<", ">345<"):
+    for s in ("current", "longest", "past year", ">7<", ">12<", ">345<"):
         assert s in svg
     assert 'width="380"' in svg and 'height="150"' in svg
 
