@@ -44,6 +44,13 @@ def test_long_title_truncated():
     assert "x" * 29 not in svg
 
 
+def test_cjk_title_shortened():
+    svg = render_spotify(_track(title="あ" * 28), None)
+    assert "あ" * 28 not in svg
+    assert "あ" * 13 + "…" in svg
+    assert 'clip-path="url(#col)"' in svg
+
+
 def test_none_is_resting():
     svg = render_spotify(None, None)
     ET.fromstring(svg)

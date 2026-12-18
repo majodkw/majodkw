@@ -8,6 +8,7 @@ import base64
 import json
 import os
 import secrets
+import sys
 import urllib.parse
 import urllib.request
 import webbrowser
@@ -46,7 +47,7 @@ def main() -> None:
             "state": state,
         }
     )
-    print("Opening your browser to authorise Spotify...")
+    print("Opening your browser to authorise Spotify...", file=sys.stderr)
     webbrowser.open(url)
     server.handle_request()
     server.server_close()

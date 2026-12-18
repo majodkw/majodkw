@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from garden.http import request_json
 from garden.palette import MATCHA, MATCHA_DARK, MIKU, PINK
-from garden.svg import card, escape, truncate
+from garden.svg import card, escape, fit
 
 TOKEN_URL = "https://accounts.spotify.com/api/token"
 RECENT_URL = "https://api.spotify.com/v1/me/player/recently-played?limit=1"
@@ -104,9 +104,10 @@ def render_spotify(track: Track | None, art: bytes | None) -> str:
         _STYLE
         + cover
         + f'<text x="136" y="76" font-size="15" font-weight="600" fill="#F0F6F0">'
-        f"{escape(truncate(track.title, 28))}</text>"
+        f"{escape(fit(track.title, 28))}</text>"
         + f'<text x="136" y="98" font-size="12" fill="{PINK}" fill-opacity="0.75">'
-        f"{escape(truncate(track.artist, 32))}</text>"
+        f"{escape(fit(track.artist, 32))}</text>"
         + _equaliser(136, 134)
+        + "</g>"
     )
     return card(380, 150, body, title)
