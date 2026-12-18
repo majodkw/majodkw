@@ -1,0 +1,21 @@
+{
+  "items": [
+    {
+      "track": {
+        "name": "メルト",
+        "artists": [{"name": "supercell"}, {"name": "初音ミク"}],
+        "album": {
+          "images": [
+            {"url": "https://i.scdn.co/image/large640", "height": 640, "width": 640},
+            {"url": "https://i.scdn.co/image/med300", "height": 300, "width": 300},
+            {"url": "https://i.scdn.co/image/small64", "height": 64, "width": 64}
+          ]
+        },
+        "external_urls": {"spotify": "https://open.spotify.com/track/abc123"}
+      },
+      "played_at": "2026-12-18T20:00:00.000Z"
+    }
+  ],
+  "next": null,
+  "limit": 1
+}
