@@ -16,6 +16,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # keep v4: the dist worktree relies on v4 storing credentials in .git/config;
+      # re-test before bumping.
       - uses: actions/checkout@v4
 
       - name: Check out output branch into dist/
@@ -29,7 +31,8 @@ jobs:
       - run: pip install -r requirements.txt
 
       - name: Snake
-        uses: Platane/snk/svg-only@v3
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3
+        continue-on-error: true
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: dist/caterpillar.svg?color_snake=#A3C585&color_dots=#161b22,#3d5229,#5b7f3a,#a3c585,#ff4d6d

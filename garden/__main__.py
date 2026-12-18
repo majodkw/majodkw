@@ -17,7 +17,8 @@ class _Missing(Exception):
 
 def _log(target: str, reason: str) -> None:
     reason = re.sub(r"key=[^&\s'\"]*", "key=***", reason).replace("\n", " ")
-    print(f"garden: {target} skipped: {reason}", file=sys.stderr)
+    prefix = "::warning::" if os.environ.get("GITHUB_ACTIONS") == "true" else ""
+    print(f"{prefix}garden: {target} skipped: {reason}", file=sys.stderr)
 
 
 def _env(*names: str) -> list[str]:
@@ -101,6 +102,10 @@ def main(argv: list[str]) -> int:
         header = _optional_bytes(steam.header_url(games[0].appid)) if games else None
         return {"steam.svg": steam.render_steam(games, header)}
 
+    resting = {
+        "music": ("spotify.svg", lambda: spotify.render_spotify(None, None)),
+        "games": ("steam.svg", lambda: steam.render_steam([], None)),
+    }
     builders = {"daily": build_daily, "stats": build_stats, "music": build_music, "games": build_games}
     for target in dict.fromkeys(args.targets):
         try:
@@ -109,6 +114,10 @@ def main(argv: list[str]) -> int:
                 _write_atomic(out / name, svg)
         except _Missing as e:
             _log(target, str(e))
+            if target in resting:
+                name, render = resting[target]
+                if not (out / name).exists():
+                    _write_atomic(out / name, render())
         except Exception as e:
             _log(target, f"{type(e).__name__}: {e}")
     return 0

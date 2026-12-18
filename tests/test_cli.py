@@ -14,6 +14,7 @@ ENV = [
 
 @pytest.fixture(autouse=True)
 def env(monkeypatch):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
     for name in ENV:
         monkeypatch.setenv(name, "x")
 
@@ -66,7 +67,44 @@ def test_missing_secret_skips(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(cli.steam, "fetch_recent_games", lambda k, s: pytest.fail("called"))
     assert cli.main(["games", "--out", str(tmp_path)]) == 0
     assert "garden: games skipped: missing STEAM_API_KEY" in capsys.readouterr().err
+
+
+def test_missing_secret_no_file_writes_resting_cards(tmp_path, monkeypatch):
+    monkeypatch.delenv("STEAM_API_KEY")
+    monkeypatch.delenv("SPOTIFY_CLIENT_ID")
+    assert cli.main(["music", "games", "--out", str(tmp_path)]) == 0
+    assert (tmp_path / "steam.svg").read_text() == cli.steam.render_steam([], None)
+    assert (tmp_path / "spotify.svg").read_text() == cli.spotify.render_spotify(None, None)
+
+
+def test_missing_secret_existing_file_untouched(tmp_path, monkeypatch):
+    monkeypatch.delenv("STEAM_API_KEY")
+    monkeypatch.delenv("SPOTIFY_CLIENT_ID")
+    (tmp_path / "steam.svg").write_bytes(b"OLD\xff")
+    (tmp_path / "spotify.svg").write_bytes(b"OLD2")
+    assert cli.main(["music", "games", "--out", str(tmp_path)]) == 0
+    assert (tmp_path / "steam.svg").read_bytes() == b"OLD\xff"
+    assert (tmp_path / "spotify.svg").read_bytes() == b"OLD2"
+
+
+def test_failure_with_no_file_writes_nothing(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli.steam, "fetch_recent_games", lambda k, s: 1 / 0)
+    assert cli.main(["games", "--out", str(tmp_path)]) == 0
     assert list(tmp_path.iterdir()) == []
+
+
+def test_actions_annotation_format(tmp_path, monkeypatch, capsys):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("STEAM_API_KEY")
+    cli.main(["games", "--out", str(tmp_path)])
+    assert "::warning::garden: games skipped: missing STEAM_API_KEY" in capsys.readouterr().err
+
+
+def test_plain_format_outside_actions(tmp_path, monkeypatch, capsys):
+    monkeypatch.delenv("GITHUB_ACTIONS", raising=False)
+    monkeypatch.delenv("STEAM_API_KEY")
+    cli.main(["games", "--out", str(tmp_path)])
+    assert "::warning::" not in capsys.readouterr().err
 
 
 def test_failed_target_does_not_stop_others(tmp_path, monkeypatch):

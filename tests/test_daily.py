@@ -57,7 +57,7 @@ def test_render_real_data_mentions_tea_bloom_and_commits():
     teas = json.load(open("data/teas.json", encoding="utf-8"))
     tea, _ = pick_daily(d, teas, json.load(open("data/quotes.json", encoding="utf-8")))
     t = title(render_daily(d, 20))
-    assert tea in t and "bloom" in t and "20 commits this week" in t
+    assert tea in t and "bloom" in t and "20 contributions this week" in t
 
 
 def test_long_tea_and_quote_stay_inside(monkeypatch):
@@ -87,3 +87,16 @@ def test_asuncion_dec31_still_dec31():
 
 def test_today_default_returns_date():
     assert isinstance(today_in_asuncion(), date)
+
+
+def test_aria_label_reads_naturally_and_says_contributions():
+    labels = {n: title(render_daily(date(2026, 12, 18), n)) for n in (0, 3, 10, 20)}
+    assert "bloom bloom" not in labels[20] and "bloom stage full bloom" in labels[20]
+    for n, stage in ((0, "sprout"), (3, "bud"), (10, "tulip"), (20, "full bloom")):
+        assert f"({n} contributions this week)" in labels[n]
+        assert stage in labels[n]
+    assert "commits" not in labels[20]
+
+
+def test_big_contrib_count_stays_inside():
+    assert_text_inside(render_daily(date(2026, 12, 18), 99999), right=267, bottom=71)

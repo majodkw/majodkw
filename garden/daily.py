@@ -11,6 +11,7 @@ from garden.pixel import PALETTE, SPRITES, canvas, fit_width, panel, sprite, tex
 ASUNCION = ZoneInfo("America/Asuncion")
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 STAGES = ["sprout", "bud", "tulip", "bloom"]
+STAGE_NAMES = ["sprout", "bud", "tulip", "full bloom"]
 W, H = 270, 74
 RIGHT = W - 8          # right edge of the text area
 TEXT = PALETTE["W"]
@@ -97,7 +98,7 @@ def render_daily(day: date, commits_7d: int) -> str:
         parts.append(sprite(rows, PALETTE, x, 41 - len(rows)))
         if i == stage:
             parts.append(f'<rect x="{x - 1}" y="42" width="7" height="1" fill="{MARK}"/>')
-    parts.append(text(f"{commits_7d} commits this week", bx + 4 * 10 + 6, 34, MUTED))
+    parts.append(text(f"{commits_7d} contribs this week", bx + 4 * 10 + 6, 34, MUTED))
 
     # teacup with blinking steam
     parts.append(sprite(SPRITES["cup"], PALETTE, RIGHT - 20, 29))
@@ -109,7 +110,7 @@ def render_daily(day: date, commits_7d: int) -> str:
         parts.append(text(line, 8, 50 + i * 10, MUTED))
 
     label = (
-        f"TODAY in the garden: tea {tea}; bloom {STAGES[stage]} "
-        f"({commits_7d} commits this week); \"{quote}\""
+        f"TODAY in the garden: tea {tea}; bloom stage {STAGE_NAMES[stage]} "
+        f"({commits_7d} contributions this week); \"{quote}\""
     )
     return canvas(W, H, _STEAM + panel(W, H, PINK, "".join(parts)), 3, label)

@@ -21,9 +21,10 @@ def test_both_workflows_common_settings():
 def test_daily():
     t = read(WF / "garden-daily.yml")
     assert 'cron: "17 9 * * *"' in t
-    assert "Platane/snk/svg-only@v3" in t
     assert ("outputs: dist/caterpillar.svg?color_snake=#A3C585&color_dots="
             "#161b22,#3d5229,#5b7f3a,#a3c585,#ff4d6d") in t
+    assert "continue-on-error: true" in t.split("name: Snake")[1].split("- name: Build")[0]
+    assert "Platane/snk/svg-only@" in t and "# v3" in t
     assert "python -m garden daily stats --out dist" in t
 
 

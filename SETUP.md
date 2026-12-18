@@ -23,7 +23,7 @@ Repo → Settings → Secrets and variables → Actions → New repository secre
 
 ## 4. First run
 
-Open the Actions tab, pick "Garden daily" and "Garden hourly", and press **Run workflow** on each. The first run creates the `output` branch.
+After merging to `main`, immediately open the Actions tab, pick "Garden daily" and "Garden hourly", and press **Run workflow** on each. The first run creates the `output` branch. Until the secrets are added, the music and games cards show a cosy "resting" state instead of broken images.
 
 ## 5. If schedules pause
 
