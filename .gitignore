@@ -1,2 +1,7 @@
 .superpowers/
 docs/superpowers/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+preview.html
