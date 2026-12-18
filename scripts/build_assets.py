@@ -133,7 +133,6 @@ def build_title() -> str:
         sprite(SPRITES["leaf"], PALETTE, 212, GROUND - 4),
         sprite(SPRITES["carn"], PALETTE, 222, GROUND - 8),
         sprite(SPRITES["peony"], PALETTE, 234, GROUND - 10),
-        sprite(SPRITES["bow"], PALETTE, W - 6 - len(SPRITES["bow"][0]), 6),
         sprite(cup, PALETTE, cup_x, cup_y),
         steam,
         _centered(big, 10, RED_SOFT, 3),
@@ -263,6 +262,69 @@ def build_inventory() -> str:
     return canvas(W, h, panel(W, h, RED, "".join(parts)), SCALE, title)
 
 
+# ---------- status screen (brewing info) ----------
+
+STATUS_ROWS = [
+    ("star", "CLASS", ["software engineer", "research assistant"], TEXT),
+    ("leaf", "QUEST", ["smart, decentralized traffic control"], GOLD),
+    ("sprout", "FUEL", ["matcha · tea · meditation"], MATCHA),
+    ("carn", "BLOOMS", ["peonies · carnations"], PINK),
+    ("heart", "COLOURS", ["red · black"], RED_SOFT),
+    ("note", "COMFORT CHARACTERS", ["kuromi · hatsune miku"], MIKU),
+]
+HAIR_NOTE = "# hair: red since 2023"
+
+
+def _comfort(x: int, y: int) -> list[str]:
+    """kuromi with her bow, hatsune miku with a leek and bouncing teal notes."""
+    out = [text("kuromi", x, y, PINK)]
+    x += text_width("kuromi") + 3
+    out.append(sprite(SPRITES["bow"], PALETTE, x, y))
+    x += len(SPRITES["bow"][0]) + 4
+    out.append(text("·", x, y, MUTED))
+    x += text_width("·") + 4
+    out.append(text("hatsune miku", x, y, MIKU))
+    x += text_width("hatsune miku") + 3
+    out.append(sprite(SPRITES["leek"], PALETTE, x, y - 1))
+    x += len(SPRITES["leek"][0]) + 3
+    for i in range(2):
+        out.append(f'<g class="bop" style="animation-delay:-{i * 0.4:.1f}s">'
+                   f'{sprite(SPRITES["note"], PALETTE, x + i * 9, y)}</g>')
+    return out
+
+
+def build_status() -> str:
+    h = 134
+    label_x = LEFT + 14
+    value_x = label_x + max(text_width(lbl) for _, lbl, _, _ in STATUS_ROWS[:-1]) + 6
+    parts = [
+        text("STATUS", LEFT, 7, RED_SOFT),
+        text("~ brewing info ~", RIGHT - text_width("~ brewing info ~"), 7, MUTED),
+        _rect(LEFT, 18, RIGHT - LEFT, 1, PALETTE["h"]),
+    ]
+    y = 24
+    for icon, label, values, color in STATUS_ROWS:
+        art = SPRITES[icon]
+        ix = LEFT + (11 - len(art[0])) // 2
+        parts.append(sprite(art, PALETTE, ix, y + (7 - len(art)) // 2))
+        parts.append(text(label, label_x, y, LABEL))
+        if label == "COMFORT CHARACTERS":  # label on its own line, characters below it
+            parts.extend(_comfort(value_x, y + 11))
+            continue
+        for i, value in enumerate(values):
+            parts.append(text(value, value_x, y + i * 10, color))
+        if label == "COLOURS":
+            parts.append(text(HAIR_NOTE, value_x + text_width(values[0]) + 8, y, DIM))
+        y += 10 * len(values) + 4
+    cup = SPRITES["cup"]
+    parts.append(sprite(cup, PALETTE, RIGHT - len(cup[0]), h - len(cup) - 7))
+    title = "STATUS (brewing info): " + "; ".join(
+        f"{label.lower()}: {', '.join(values)}" for _, label, values, _ in STATUS_ROWS
+    ) + f" ({HAIR_NOTE[2:]})"
+    css = ".bop{animation:bop .8s steps(1) infinite}@keyframes bop{50%{transform:translateY(-2px)}}"
+    return canvas(W, h, _style(css) + panel(W, h, MATCHA, "".join(parts)), SCALE, title)
+
+
 # ---------- cartridge shelf ----------
 
 GAMES = [
@@ -357,6 +419,7 @@ BUTTONS = {
     "btn-email.svg": ("EMAIL", PINK),
     "btn-spotify.svg": ("SPOTIFY", MIKU),
     "btn-steam.svg": ("STEAM", RED_SOFT),
+    "btn-paper.svg": ("▶ READ THE PAPER", GOLD),
 }
 
 
@@ -371,6 +434,7 @@ SCENES = {
     "title.svg": build_title,
     "intro.svg": build_intro,
     "quests.svg": build_quests,
+    "status.svg": build_status,
     "inventory.svg": build_inventory,
     "shelf.svg": build_shelf,
     "footer.svg": build_footer,

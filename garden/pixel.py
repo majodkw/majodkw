@@ -245,6 +245,7 @@ SPRITES: dict[str, list[str]] = {
         ".LL.........LL.",
     ],
     # Miku-teal eighth note
+    "leek": ["....GG", "...GGg", "..GGg.", "..WW..", ".WWW..", ".WW...", "WW....", "W....."],
     "note": ["...MMM", "...M.M", "...M.M", "...M..", ".MMM..", "MMMM..", ".MM..."],
     # the caterpillar
     "cat": [

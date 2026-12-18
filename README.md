@@ -22,21 +22,12 @@
 </p>
 
 <p align="center">
-  📄 <a href="https://ieeexplore.ieee.org/document/11476672">read the paper (IEEE)</a>
+  <a href="https://ieeexplore.ieee.org/document/11476672"><img src="assets/btn-paper.svg" width="324" alt="Read the paper (IEEE)"></a>
 </p>
 
-### 🫖 brewing info
-
-```python
-majo = {
-    "role": ["software engineer", "research assistant"],
-    "research": "smart, decentralized traffic control",
-    "fuel": ["matcha", "tea", "meditation"],
-    "favourite_flowers": ["peonies", "carnations"],
-    "colours": ["red", "black"],  # hair: red since 2023
-    "comfort": ["kuromi", "hatsune miku"],
-}
-```
+<p align="center">
+  <img src="assets/status.svg" width="100%" alt="Status screen, brewing info. Class: software engineer, research assistant. Quest: smart, decentralized traffic control. Fuel: matcha, tea, meditation. Blooms: peonies, carnations. Colours: red, black (hair: red since 2023). Comfort characters: Kuromi, Hatsune Miku.">
+</p>
 
 <p align="center">
   <img src="assets/inventory.svg" width="100%" alt="Inventory: Python, TypeScript, JavaScript, PostgreSQL, Docker, Odoo, SUMO, YOLO, LaTeX, Gemini">

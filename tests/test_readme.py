@@ -82,7 +82,8 @@ def test_all_buttons_render_with_live_links():
 def test_paper_link_sits_right_under_the_quest_log():
     visible = _without_comments(README)
     quests = visible.index('src="assets/quests.svg"')
-    link = visible.index('📄 <a href="https://ieeexplore.ieee.org/document/11476672">read the paper (IEEE)</a>')
+    link = visible.index('<a href="https://ieeexplore.ieee.org/document/11476672">'
+                         '<img src="assets/btn-paper.svg"')
     assert quests < link
     between = visible[quests:link]
     assert "<img" not in between and between.count('<p align="center">') == 1
@@ -90,7 +91,7 @@ def test_paper_link_sits_right_under_the_quest_log():
 
 def test_button_widths_match_svg_native_width():
     refs = re.findall(r'<img src="assets/(btn-[\w-]+\.svg)" width="(\d+)"', README)
-    assert len(refs) == 4
+    assert len(refs) == 5
     for name, width in refs:
         native = re.search(r'<svg[^>]*? width="(\d+)"', (REPO / "assets" / name).read_text()).group(1)
         assert width == native, f"{name}: {width} != {native}"
@@ -107,5 +108,10 @@ def test_research_numbers_in_quests_alt():
     assert "published" not in img["alt"].lower()
 
 
-def test_brewing_info_is_a_real_code_block():
-    assert re.search(r"```python\nmajo = \{.*?\n\}\n```", README, flags=re.S)
+def test_brewing_info_is_a_pixel_status_screen():
+    assert "```" not in README
+    (img,) = [i for i in _imgs() if i["src"].endswith("status.svg")]
+    for s in ("software engineer", "research assistant", "decentralized traffic control",
+              "matcha", "meditation", "peonies", "carnations", "hair: red since 2023",
+              "Kuromi", "Hatsune Miku"):
+        assert s in img["alt"]

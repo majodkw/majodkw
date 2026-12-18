@@ -15,8 +15,8 @@ ASSETS = REPO / "assets"
 BUILD = REPO / "scripts" / "build_assets.py"
 SVG_NS = "{http://www.w3.org/2000/svg}"
 EXPECTED = ["title.svg", "intro.svg", "quests.svg", "inventory.svg",
-            "shelf.svg", "footer.svg", "divider.svg",
-            "btn-linkedin.svg", "btn-email.svg", "btn-spotify.svg", "btn-steam.svg"]
+            "shelf.svg", "footer.svg", "divider.svg", "status.svg",
+            "btn-paper.svg", "btn-linkedin.svg", "btn-email.svg", "btn-spotify.svg", "btn-steam.svg"]
 ALLOWED_URIS = {"http://www.w3.org/2000/svg", "http://www.w3.org/1999/xlink"}
 
 
@@ -119,7 +119,7 @@ def test_quests_have_the_research_numbers_and_no_employers():
 
 
 def test_quest_and_intro_text_stays_inside_the_window():
-    for name in ("quests.svg", "intro.svg"):
+    for name in ("quests.svg", "intro.svg", "status.svg"):
         w, h = (int(v) for v in ET.fromstring(_text(name)).get("viewBox").split()[2:])
         assert_text_inside(_text(name), right=w - 3, bottom=h - 3)
 
@@ -155,6 +155,7 @@ def test_footer_says_thanks():
 @pytest.mark.parametrize("name,label,color", [
     ("btn-linkedin.svg", "LINKEDIN", "#A3C585"), ("btn-email.svg", "EMAIL", "#FF8FAB"),
     ("btn-spotify.svg", "SPOTIFY", "#39C5BB"), ("btn-steam.svg", "STEAM", "#FF4D6D"),
+    ("btn-paper.svg", "▶ READ THE PAPER", "#FFD166"),
 ])
 def test_buttons_have_label_and_palette_border(name, label, color):
     assert _title(name) == f"{label} link button"
