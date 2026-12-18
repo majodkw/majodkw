@@ -5,13 +5,14 @@ units; `scale` is the size of one art pixel in those units.
 Pillow is used only by `pixelate` (album and game art).
 """
 
+import base64
 import io
 
 from garden.font import GLYPHS, HEIGHT
 from garden.palette import (
     CARD_BG, MATCHA, MATCHA_DARK, MIKU, PAGE_BG, PINK, RED, RED_SOFT,
 )
-from garden.svg import escape
+from garden.svg import escape, fit
 
 # Sprite palette letters ("." is transparent). Core colours come from
 # garden.palette; the rest are the supporting tones of the approved mockup.
@@ -81,7 +82,8 @@ def text(s: str, x: int, y: int, color: str, scale: int = 1) -> str:
             fallback.append(
                 f'<text x="{pending_x}" y="{y + 7 * scale}" fill="{color}" '
                 f'font-family="system-ui,-apple-system,Segoe UI,sans-serif" '
-                f'font-weight="bold" font-size="{7 * scale}">{escape(pending)}</text>'
+                f'font-weight="bold" font-size="{7 * scale}" '
+                f'letter-spacing="{scale}">{escape(pending)}</text>'
             )
             pending = ""
 
@@ -127,6 +129,15 @@ def window(x: int, y: int, w: int, h: int, border: str, fill: str = CARD_BG,
     return "".join(parts)
 
 
+def panel(w: int, h: int, border: str, body: str) -> str:
+    """A window filling a w×h canvas (room for its shadow), with `body` clipped to the inside."""
+    return (
+        window(0, 0, w - 1, h - 1, border)
+        + f'<clipPath id="inside">{_rect(2, 2, w - 5, h - 5)}</clipPath>'
+        + f'<g clip-path="url(#inside)">{body}</g>'
+    )
+
+
 def canvas(w: int, h: int, body: str, scale: int, title: str) -> str:
     """Standalone SVG: a w×h pixel scene shown at w*scale × h*scale."""
     t = escape(title)
@@ -138,16 +149,49 @@ def canvas(w: int, h: int, body: str, scale: int, title: str) -> str:
     )
 
 
-def pixelate(jpeg: bytes, size: int = 24, colors: int = 16) -> bytes:
-    """Centre-crop to a square, shrink to size×size, cut to `colors`; PNG bytes."""
+def pixelate(jpeg: bytes, size: int | tuple[int, int] = 24, colors: int = 16) -> bytes:
+    """Cover-crop to `size` (an int means square), shrink with BOX, cut to `colors`; PNG bytes."""
     from PIL import Image, ImageOps
 
+    dims = (size, size) if isinstance(size, int) else (int(size[0]), int(size[1]))
     img = Image.open(io.BytesIO(jpeg)).convert("RGB")
-    img = ImageOps.fit(img, (size, size), method=Image.Resampling.BOX)
+    img = ImageOps.fit(img, dims, method=Image.Resampling.BOX)
     img = img.quantize(colors=colors)
     buf = io.BytesIO()
     img.save(buf, "PNG")
     return buf.getvalue()
+
+
+def try_pixelate(data: bytes | None, size: int | tuple[int, int]) -> bytes | None:
+    """`pixelate`, but None for missing or undecodable images (a bad image never fails a card)."""
+    if not data:
+        return None
+    try:
+        return pixelate(data, size)
+    except Exception:
+        return None
+
+
+def png_image(png: bytes, x: int, y: int, w: int, h: int) -> str:
+    """Embed PNG bytes as a crisp, nearest-neighbour scaled data-URI <image>."""
+    uri = "data:image/png;base64," + base64.b64encode(png).decode()
+    return (
+        f'<image href="{uri}" x="{x}" y="{y}" width="{w}" height="{h}" '
+        'preserveAspectRatio="none" image-rendering="pixelated" '
+        'style="image-rendering:pixelated"/>'
+    )
+
+
+def fit_width(s: str, max_px: int, scale: int = 1) -> str:
+    """Shorten s with svg.fit until its bitmap width is at most max_px."""
+    if text_width(s, scale) <= max_px:
+        return s
+    n = 2 * len(s)
+    out = fit(s, n)
+    while n > 1 and text_width(out, scale) > max_px:
+        n -= 1
+        out = fit(s, n)
+    return out
 
 
 SPRITES: dict[str, list[str]] = {

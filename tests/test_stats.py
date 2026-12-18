@@ -5,6 +5,7 @@ from pathlib import Path
 from xml.etree import ElementTree
 
 import pytest
+from svgcheck import NS, assert_no_external_refs, assert_text_inside, root, title
 
 from garden import github_data, http
 from garden.github_data import calendar_from_graphql, languages_from_graphql
@@ -91,24 +92,49 @@ def test_top_languages_sum_and_order():
 def test_render_streak():
     svg = render_streak(7, 12, 345)
     ElementTree.fromstring(svg)
-    assert "growing season" in svg
-    for s in ("current", "longest", "past year", ">7<", ">12<", ">345<"):
-        assert s in svg
-    assert 'width="380"' in svg and 'height="150"' in svg
+    t = title(svg)
+    for part in ("DAY 7", "best: 12", "past year: 345"):
+        assert part in t
+    assert 'width="390"' in svg and 'height="222"' in svg
+    assert_text_inside(svg, right=127, bottom=71)
+    assert_no_external_refs(svg)
+
+
+def test_render_streak_big_numbers_stay_inside():
+    for args in ((1234, 1234, 123456), (0, 0, 0), (99999, 5, 1)):
+        assert_text_inside(render_streak(*args), right=127, bottom=71)
+
+
+def test_caterpillar_walks_towards_best():
+    def cat_x(current, longest):
+        svg = render_streak(current, longest, 100)
+        return min(int(r.get("x")) for r in root(svg).iter(f"{NS}rect")
+                   if r.get("fill") == "#E5243B" and 30 <= int(r.get("y")) < 60)
+
+    assert cat_x(0, 10) < cat_x(5, 10) < cat_x(10, 10) == cat_x(20, 10)
 
 
 def test_render_languages_escapes():
     svg = render_languages([("C++", 60.0), ("Jupyter & Co", 40.0)])
     ElementTree.fromstring(svg)
-    assert "Jupyter &amp; Co" in svg
-    assert "C++ 60.0%" in svg
-    assert "top languages" in svg
+    assert "Jupyter &amp; Co 40%" in svg
+    assert "C++ 60%" in title(svg)
+    assert title(svg).startswith("LANG XP")
+    assert 'width="390"' in svg and 'height="222"' in svg
+
+
+def test_render_languages_long_names_and_five_rows_stay_inside():
+    langs = [("Jupyter Notebook Extended", 35.0), ("TypeScript", 25.0), ("Python", 20.0),
+             ("C++", 15.0), ("Dockerfile", 5.0)]
+    assert_text_inside(render_languages(langs), right=127, bottom=71)
+    assert_text_inside(render_languages([("日本語のとても長い言語名", 100.0)]), right=127, bottom=71)
 
 
 def test_render_languages_empty():
     svg = render_languages([])
     ElementTree.fromstring(svg)
-    assert "planting seeds" in svg
+    assert "planting seeds" in title(svg)
+    assert 'height="222"' in svg
 
 
 def test_fetch_calendar_and_languages(monkeypatch):

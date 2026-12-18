@@ -3,9 +3,14 @@
 from datetime import date, timedelta
 
 from garden.palette import MATCHA, MATCHA_DARK, PINK, RED, RED_SOFT
-from garden.svg import card, escape, truncate
+from garden.pixel import PALETTE, SPRITES, canvas, fit_width, panel, sprite, text, text_width
 
 _BAR_COLOURS = [RED, MATCHA_DARK, PINK, MATCHA, RED_SOFT]
+W, H = 130, 74        # streak and languages share a row, so they share a size
+LEFT, RIGHT = 8, W - 8
+TEXT = PALETTE["w"]
+MUTED = PALETTE["S"]
+TRACK = PALETTE["D"]
 
 
 def current_streak(days: list[tuple[date, int]], today: date) -> int:
@@ -47,45 +52,53 @@ def top_languages(bytes_by_lang: dict[str, int], n: int = 5) -> list[tuple[str, 
 
 
 def render_streak(current: int, longest: int, total: int) -> str:
-    def stat(x: int, label: str, value: int) -> str:
-        return (
-            f'<text x="{x}" y="108" font-size="22" font-weight="600" fill="{PINK}">{value}</text>'
-            f'<text x="{x}" y="130" font-size="11" fill="{MATCHA}">{label}</text>'
-        )
+    """The 'DAY {n}' window: big streak counter, caterpillar walking towards the best run."""
+    big = f"DAY {current}"
+    scale = 2 if text_width(big, 2) <= RIGHT - LEFT else 1
+    parts = [text(big, LEFT, 7, RED, scale)]
+    label_x = LEFT + text_width(big, scale) + 4
+    if label_x + text_width("streak") <= RIGHT:
+        parts.append(text("streak", label_x, 7 * scale, MUTED))
+    else:
+        parts.append(text("streak", LEFT, 7 + 7 * scale + 3, MUTED))
 
-    body = (
-        f'<text x="20" y="108" font-size="56" font-weight="700" fill="{RED}">{current}</text>'
-        f'<text x="20" y="130" font-size="11" fill="{MATCHA}">current</text>'
-        + stat(200, "longest", longest)
-        + stat(285, "past year", total)
-    )
-    return card(380, 150, body, "growing season 🔥")
+    # grass track; the caterpillar walks from the left towards the star (your best)
+    cat, star = SPRITES["cat"], SPRITES["star"]
+    ground = 47
+    parts.append(f'<rect x="{LEFT}" y="{ground}" width="{RIGHT - LEFT}" height="1" fill="{MATCHA_DARK}"/>')
+    parts.append(f'<rect x="{LEFT}" y="{ground + 1}" width="{RIGHT - LEFT}" height="1" fill="{PALETTE["h"]}"/>')
+    star_x = RIGHT - len(star[0])
+    parts.append(sprite(star, PALETTE, star_x, ground - len(star)))
+    progress = min(current / longest, 1.0) if longest > 0 else 0.0
+    span = star_x - 2 - len(cat[0]) - LEFT
+    parts.append(sprite(cat, PALETTE, LEFT + round(span * progress), ground - len(cat)))
+
+    stats = f"best: {longest}  year: {total}"
+    if text_width(stats) > RIGHT - LEFT:
+        stats = f"best {longest} year {total}"
+    parts.append(text(fit_width(stats, RIGHT - LEFT), LEFT, 58, MUTED))
+    label = f"DAY {current} streak; best: {longest}; past year: {total} contributions"
+    return canvas(W, H, panel(W, H, RED, "".join(parts)), 3, label)
 
 
 def render_languages(langs: list[tuple[str, float]]) -> str:
-    title = "top languages 🍃"
+    """The 'LANG XP' window: one row per language with an XP bar and a percentage."""
+    parts = [text("LANG XP", LEFT, 7, MATCHA)]
     if not langs:
-        body = f'<text x="20" y="90" font-size="14" fill="{MATCHA}">planting seeds 🌱</text>'
-        return card(380, 150, body, title)
-    bar_x, bar_w = 20, 340
-    parts, x = [], float(bar_x)
-    for i, (_, pct) in enumerate(langs):
-        w = bar_w * pct / 100
-        parts.append(
-            f'<rect x="{x:.2f}" y="52" width="{w:.2f}" height="12" fill="{_BAR_COLOURS[i % 5]}"/>'
-        )
-        x += w
-    bar = (
-        '<clipPath id="bar"><rect x="20" y="52" width="340" height="12" rx="6"/></clipPath>'
-        f'<g clip-path="url(#bar)">{"".join(parts)}</g>'
-    )
-    legend = []
-    for i, (name, pct) in enumerate(langs):
-        lx = 20 + (i % 2) * 175
-        ly = 90 + (i // 2) * 20
-        legend.append(
-            f'<circle cx="{lx + 5}" cy="{ly - 4}" r="5" fill="{_BAR_COLOURS[i % 5]}"/>'
-            f'<text x="{lx + 16}" y="{ly}" font-size="12" fill="{MATCHA}">'
-            f"{escape(truncate(name, 14))} {pct:.1f}%</text>"
-        )
-    return card(380, 150, bar + "".join(legend), title)
+        parts.append(text("planting seeds", LEFT, 30, TEXT))
+        parts.append(sprite(SPRITES["sprout"], PALETTE, LEFT + text_width("planting seeds") + 4, 32))
+        return canvas(W, H, panel(W, H, MATCHA, "".join(parts)), 3, "LANG XP: planting seeds")
+
+    bar_x, bar_w = 60, 36
+    for i, (name, pct) in enumerate(langs[:5]):
+        y = 20 + i * 10
+        colour = _BAR_COLOURS[i % len(_BAR_COLOURS)]
+        label = f"{round(pct)}%"
+        parts.append(text(fit_width(name, bar_x - 3 - LEFT), LEFT, y, TEXT))
+        parts.append(f'<rect x="{bar_x}" y="{y + 1}" width="{bar_w}" height="5" fill="{TRACK}"/>')
+        fill = max(1, round(bar_w * pct / 100)) if pct > 0 else 0
+        if fill:
+            parts.append(f'<rect x="{bar_x}" y="{y + 1}" width="{fill}" height="5" fill="{colour}"/>')
+        parts.append(text(label, RIGHT - text_width(label), y, MUTED))
+    summary = ", ".join(f"{name} {round(pct)}%" for name, pct in langs)
+    return canvas(W, H, panel(W, H, MATCHA, "".join(parts)), 3, f"LANG XP: {summary}")

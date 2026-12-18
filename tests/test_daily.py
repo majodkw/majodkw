@@ -2,6 +2,7 @@ import json
 from datetime import date, datetime, timezone
 
 import pytest
+from svgcheck import NS, assert_no_external_refs, assert_text_inside, root, title
 
 from garden.daily import bloom_stage, pick_daily, render_daily, today_in_asuncion
 
@@ -32,14 +33,42 @@ def test_render_contains_escaped_tea(monkeypatch):
 
     monkeypatch.setattr(daily, "_load", lambda name: ["a&b <tea>"])
     svg = render_daily(date(2026, 12, 18), 3)
+    root(svg)
     assert "a&amp;b &lt;tea&gt;" in svg
-    assert svg.startswith("<svg") and 'width="760"' in svg and 'height="140"' in svg
-    assert "prefers-reduced-motion" in svg
+    assert svg.startswith("<svg") and 'width="810"' in svg and 'height="222"' in svg
+    assert "prefers-reduced-motion: reduce" in svg
+    assert title(svg).startswith("TODAY")
+    assert_no_external_refs(svg)
 
 
-def test_render_real_data_and_stage_emoji():
-    svg = render_daily(date(2026, 12, 18), 20)
-    assert "🌺" in svg and "today in the garden" in svg
+def _underline_x(svg):
+    marks = [r for r in root(svg).iter(f"{NS}rect") if r.get("fill") == "#FFD166"]
+    assert len(marks) == 1
+    return int(marks[0].get("x"))
+
+
+def test_bloom_underline_follows_stage():
+    xs = [_underline_x(render_daily(date(2026, 12, 18), n)) for n in (0, 3, 10, 20)]
+    assert xs == sorted(xs) and len(set(xs)) == 4
+
+
+def test_render_real_data_mentions_tea_bloom_and_commits():
+    d = date(2026, 12, 18)
+    teas = json.load(open("data/teas.json", encoding="utf-8"))
+    tea, _ = pick_daily(d, teas, json.load(open("data/quotes.json", encoding="utf-8")))
+    t = title(render_daily(d, 20))
+    assert tea in t and "bloom" in t and "20 commits this week" in t
+
+
+def test_long_tea_and_quote_stay_inside(monkeypatch):
+    import garden.daily as daily
+
+    long_quote = "slow growth is still growth and every leaf counts more than you think ok"
+    monkeypatch.setattr(
+        daily, "_load",
+        lambda name: ["genmaicha with a very long name indeed"] if name == "teas.json" else [long_quote + " x" * 9],
+    )
+    assert_text_inside(render_daily(date(2026, 12, 18), 1), right=267, bottom=71)
 
 
 def test_data_files():

@@ -3,6 +3,8 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from svgcheck import assert_no_external_refs, assert_text_inside, fallback_texts, jpeg, title
+
 from garden import spotify
 from garden.spotify import Track, render_spotify, track_from_recent
 
@@ -35,43 +37,58 @@ def test_render_escapes_and_parses():
     svg = render_spotify(_track(), None)
     ET.fromstring(svg)
     assert "メルト &amp; &lt;live&gt;" in svg
-    assert "recently played ♪" in svg
+    assert title(svg) == "NOW PLAYING: メルト & <live> — supercell"
+    assert "メルト" in fallback_texts(svg)
+    assert 'width="390"' in svg and 'height="144"' in svg
+    assert_no_external_refs(svg)
 
 
-def test_long_title_truncated():
-    svg = render_spotify(_track(title="x" * 40), None)
-    assert "x" * 27 + "…" in svg
-    assert "x" * 29 not in svg
+def test_long_title_fitted_inside():
+    svg = render_spotify(_track(title="x" * 40, artist="y" * 40), None)
+    assert_text_inside(svg, right=127, bottom=45)
 
 
 def test_cjk_title_shortened():
-    svg = render_spotify(_track(title="あ" * 28), None)
-    assert "あ" * 28 not in svg
-    assert "あ" * 13 + "…" in svg
-    assert 'clip-path="url(#col)"' in svg
+    svg = render_spotify(_track(title="あ" * 28, artist="初音ミク" * 6), None)
+    shown = fallback_texts(svg)
+    assert "あ" * 28 not in shown
+    assert any(t.startswith("あ") for t in shown)
+    assert_text_inside(svg, right=127, bottom=45)
 
 
 def test_none_is_resting():
     svg = render_spotify(None, None)
     ET.fromstring(svg)
-    assert "resting 🍵" in svg
+    assert "resting" in title(svg)
+    assert "<image" not in svg
 
 
-def test_art_embedded_base64():
-    art = b"\xff\xd8\xffFAKEJPEG"
-    svg = render_spotify(_track(), art)
+def test_art_pixelated_and_embedded_as_png():
+    svg = render_spotify(_track(), jpeg(300, 300))
     ET.fromstring(svg)
-    assert "data:image/jpeg;base64," + base64.b64encode(art).decode() in svg
+    assert "data:image/png;base64," in svg
+    assert "image/jpeg" not in svg
+    assert 'image-rendering="pixelated"' in svg
+    assert_no_external_refs(svg)
+
+
+def test_bad_art_bytes_fall_back_to_placeholder():
+    svg = render_spotify(_track(), b"\xff\xd8\xffFAKEJPEG")
+    ET.fromstring(svg)
+    assert "<image" not in svg
+    assert "メルト &amp;" in svg
 
 
 def test_placeholder_when_no_art():
     svg = render_spotify(_track(), None)
     assert "<image" not in svg
-    assert "♪" in svg
+    assert 'fill="#39C5BB"' in svg  # Miku note in the art slot
 
 
-def test_reduced_motion_rule():
-    assert "prefers-reduced-motion: reduce" in render_spotify(_track(), None)
+def test_equaliser_animated_with_reduced_motion_rule():
+    svg = render_spotify(_track(), None)
+    assert 'class="eq"' in svg and "@keyframes" in svg
+    assert "prefers-reduced-motion: reduce" in svg
 
 
 def test_refresh_access_token(monkeypatch):

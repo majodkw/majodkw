@@ -3,6 +3,8 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+from svgcheck import assert_no_external_refs, assert_text_inside, fallback_texts, jpeg, title
+
 from garden import steam
 from garden.steam import Game, format_hours, games_from_recent, header_url, render_steam
 
@@ -46,14 +48,17 @@ def test_fetch_url_has_key_and_steamid(monkeypatch):
 
 def test_render_hours_label():
     svg = render_steam([Game("Hollow Knight", 1, 192)], None)
-    assert "3.2h in the last 2 weeks" in svg
     ET.fromstring(svg)
+    assert title(svg).startswith("SAVE SLOT")
+    assert "3.2h in the last 2 weeks" in title(svg)
+    assert 'width="390"' in svg and 'height="144"' in svg
 
 
 def test_render_empty_resting():
     svg = render_steam([], None)
-    assert "resting 🍵" in svg
     ET.fromstring(svg)
+    assert "resting" in title(svg)
+    assert "<image" not in svg
 
 
 def test_render_escapes_ampersand():
@@ -62,11 +67,19 @@ def test_render_escapes_ampersand():
     assert "Tom &amp; Jerry &lt;3" in svg
 
 
-def test_render_embeds_header_base64_no_external():
+def test_render_embeds_pixelated_header_no_external():
+    svg = render_steam([Game("A", 1, 60)], jpeg(460, 215))
+    ET.fromstring(svg)
+    assert "data:image/png;base64," in svg
+    assert "image/jpeg" not in svg
+    assert 'width="32" height="15"' in svg
+    assert_no_external_refs(svg)
+
+
+def test_bad_header_bytes_fall_back_to_placeholder():
     svg = render_steam([Game("A", 1, 60)], b"\xff\xd8jpegbytes")
-    assert "data:image/jpeg;base64," + base64.b64encode(b"\xff\xd8jpegbytes").decode() in svg
-    assert "http://" not in svg.replace("http://www.w3.org/2000/svg", "")
-    assert "https://" not in svg
+    ET.fromstring(svg)
+    assert "<image" not in svg
 
 
 def test_render_placeholder_without_header():
@@ -78,11 +91,17 @@ def test_render_placeholder_without_header():
 def test_render_japanese_title_fit():
     name = "龍が如く極　ジャパニーズタイトルとても長い名前"
     svg = render_steam([Game(name, 1, 60)], None)
-    assert name not in svg and "…" in svg
+    assert name not in fallback_texts(svg)
+    assert_text_inside(svg, right=127, bottom=45)
     ET.fromstring(svg)
 
 
-def test_secondary_games_shown_muted():
+def test_long_latin_name_and_hours_inside():
+    svg = render_steam([Game("The Elder Scrolls V: Skyrim Special Edition", 1, 59999)], None)
+    assert_text_inside(svg, right=127, bottom=45)
+
+
+def test_secondary_games_listed_in_label():
     games = [Game("Top", 1, 100), Game("Second", 2, 50), Game("Third", 3, 10), Game("Fourth", 4, 5)]
-    svg = render_steam(games, None)
-    assert "Second" in svg and "Third" in svg and "Fourth" not in svg
+    t = title(render_steam(games, None))
+    assert "Second" in t and "Third" in t and "Fourth" not in t
