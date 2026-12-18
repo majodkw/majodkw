@@ -103,6 +103,8 @@ def render_spotify(track: Track | None, art: bytes | None) -> str:
     body = (
         _STYLE
         + cover
+        + '<clipPath id="col"><rect x="136" y="40" width="228" height="106"/></clipPath>'
+        + '<g clip-path="url(#col)">'
         + f'<text x="136" y="76" font-size="15" font-weight="600" fill="#F0F6F0">'
         f"{escape(fit(track.title, 28))}</text>"
         + f'<text x="136" y="98" font-size="12" fill="{PINK}" fill-opacity="0.75">'
