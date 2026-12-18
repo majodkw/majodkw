@@ -35,6 +35,13 @@ PALETTE: dict[str, str] = {
     "Y": "#FFD166",
     "L": "#6E7681",
     "T": "#7A1D2C",   # wine
+    # portrait: warm tan skin, cherry-cola hair
+    "t": "#C68B59",   # tan
+    "n": "#A86F45",   # tan shade
+    "e": "#D9776A",   # blush on tan
+    "c": "#4A0E1C",   # cherry cola, dark
+    "C": "#7A1A2E",   # cherry cola
+    "H": "#B3263F",   # cherry gloss
 }
 
 _FALLBACK_W = 7  # advance-less width of one character without a glyph
@@ -261,19 +268,44 @@ SPRITES: dict[str, list[str]] = {
     "bud": [".GgG.", "GgggG", ".GgG.", "..g..", ".hhh."],
     "tulip": ["R.R.R", "RrRrR", ".RRR.", "..g..", ".hhh."],
     "bloom": [".PRP.", "PRrRP", ".PRP.", "..g..", ".hhh."],
-    # original portrait: red-haired girl in a matcha top
+    # original portrait (1 art pixel = 1 unit): tan skin, wavy cherry-cola hair
+    # past the shoulders, matcha top
     "face": [
-        "....RRRRRR....",
-        "...RRRRRRRR...",
-        "..RRRRRRRrRR..",
-        "..RRRRRRRRRR..",
-        "..RRppppppRR..",
-        "..RRpBppBpRR..",
-        "..RRPppppPRR..",
-        "..RRpprrppRR..",
-        "..RRRppppRRR..",
-        ".RRRGGGGGGRRR.",
-        ".RRGGGGGGGGRR.",
-        "..GGGGGGGGGG..",
+        ".........cccccccccc.........",
+        "......ccCCCCCCCCCCCCcc......",
+        ".....cCCCHHCCCCCCHCCCCc.....",
+        "....cCCHHCCCCCCCCCHHCCCc....",
+        "...cCCHCCCCCCCCCCCCCHCCCc...",
+        "..cCCHCcCCCCCCCCCCCCCcCCCc..",
+        "..cCCccCCCCCCcCCCCCCCCcCCc..",
+        ".cCHHCCCCCCCCCCCCCCCCCCHHCc.",
+        ".cHHCCccCHCCCccCCCHCccCCHHc.",
+        "..cCCcccCCCCcttcCCCCcccCCc..",
+        ".cCccccCCCCcttttcCCCCccccCc.",
+        "ccccccCCcCcttttttcCcCCcccccc",
+        ".cccCCCHcnttttttttncHCCCccc.",
+        "...cCHHCntBWttttBWtnCHHCc...",
+        "....cCCCntBBttttBBtnCCCc....",
+        "...cCCccttBBttttBBttccCCc...",
+        "..cCCcccteetttttteetcccCCc..",
+        ".cCccccCtttttrrtttttCccccCc.",
+        "ccccccCCnttttttttttnCCcccccc",
+        ".cccCCCHcnttttttttncHCCCccc.",
+        "...cCHHCccnnttttnnccCHHCc...",
+        "....cCCCcccCnttnCcccCCCc....",
+        "...cCCccccCCnnnnCCccccCCc...",
+        "..cCCccccCCCnnnnCCCccccCCc..",
+        ".cCccccCCCHGGnnGGHCCCccccCc.",
+        "ccccccCCHGGGGnnGGGGHCCcccccc",
+        ".cccCCCGGGGGGGGGGGGGGCCCccc.",
+        "...cCHHGGGGGGGGGGGGGGHHCc...",
+        "....cCCGGGGGGGGGGGGGGCCc....",
+        "...cCCcGGGGGGGGGGGGGGcCCc...",
+        "..cCCccGGGGGGGGGGGGGGccCCc..",
+        ".ccccccGGGGGGGGGGGGGGcccccc.",
+        "..gGcGGGGGGGGGGGGGGGGGGcGg..",
+        "..gGGGGGGGGGGGGGGGGGGGGGGg..",
+        "..gGGGGGGGGGGGGGGGGGGGGGGg..",
+        "..gGGGGGGGGGGGGGGGGGGGGGGg..",
     ],
 }

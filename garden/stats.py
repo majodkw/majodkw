@@ -89,7 +89,7 @@ def render_languages(langs: list[tuple[str, float]]) -> str:
         parts.append(sprite(SPRITES["sprout"], PALETTE, LEFT + text_width("planting seeds") + 4, 32))
         return canvas(W, H, panel(W, H, MATCHA, "".join(parts)), 3, "LANG XP: planting seeds")
 
-    bar_x, bar_w = 60, 36
+    bar_x, bar_w = 67, 28   # name column fits "TypeScript" / "JavaScript" in full
     for i, (name, pct) in enumerate(langs[:5]):
         y = 20 + i * 10
         colour = _BAR_COLOURS[i % len(_BAR_COLOURS)]

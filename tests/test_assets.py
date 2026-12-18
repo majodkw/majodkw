@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from garden.palette import CARD_BG, PAGE_BG
+from svgcheck import assert_text_inside
 
 REPO = Path(__file__).resolve().parent.parent
 ASSETS = REPO / "assets"
@@ -108,9 +109,29 @@ def test_quests_have_the_research_numbers_and_no_employers():
               "SIDE: ERP dashboards, KPIs & reports",
               "SIDE: newspaper CMS analytics",
               "SIDE: face recognition (YOLO + AdaFace)",
-              "???: next to bloom..."):
+              "???: next to bloom...",
+              "★ ACCEPTED: 1st author · Springer Nature (Q2)",
+              "accepted for publication in SN Computer Science (Springer Nature, Q2)",
+              "From Sensing to Signal Actuation: A Multi-Rate System for Adaptive Urban Traffic Control"):
         assert s in title
+    assert "PUBLISHED" not in title.upper()
     assert "5dias" not in _text("quests.svg").lower()
+
+
+def test_quest_and_intro_text_stays_inside_the_window():
+    for name in ("quests.svg", "intro.svg"):
+        w, h = (int(v) for v in ET.fromstring(_text(name)).get("viewBox").split()[2:])
+        assert_text_inside(_text(name), right=w - 3, bottom=h - 3)
+
+
+def test_intro_portrait_frame_leaves_the_text_column_clear():
+    from scripts.build_assets import build_intro
+    root = ET.fromstring(build_intro())
+    texts = [r for g in root.iter(f"{SVG_NS}g") if g.get("fill") for r in g.findall(f"{SVG_NS}rect")]
+    text_left = min(int(r.get("x")) for r in texts)
+    portrait = [r for r in root.iter(f"{SVG_NS}rect") if r.get("fill") == "#C68B59"]
+    assert portrait, "portrait uses the tan skin tone"
+    assert max(int(r.get("x")) + int(r.get("width")) for r in portrait) < text_left
 
 
 def test_inventory_names_every_tool():

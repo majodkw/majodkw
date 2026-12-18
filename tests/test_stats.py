@@ -9,7 +9,10 @@ from svgcheck import NS, assert_no_external_refs, assert_text_inside, root, titl
 
 from garden import github_data, http
 from garden.github_data import calendar_from_graphql, languages_from_graphql
+from garden.pixel import text
 from garden.stats import (
+    LEFT,
+    TEXT,
     commits_last_7d,
     current_streak,
     longest_streak,
@@ -128,6 +131,14 @@ def test_render_languages_long_names_and_five_rows_stay_inside():
              ("C++", 15.0), ("Dockerfile", 5.0)]
     assert_text_inside(render_languages(langs), right=127, bottom=71)
     assert_text_inside(render_languages([("日本語のとても長い言語名", 100.0)]), right=127, bottom=71)
+
+
+def test_render_languages_shows_typescript_and_javascript_in_full():
+    svg = render_languages([("TypeScript", 50.0), ("JavaScript", 50.0)])
+    # names are bitmap rects: the full, untruncated name must be drawn at its row
+    for i, name in enumerate(("TypeScript", "JavaScript")):
+        assert text(name, LEFT, 20 + i * 10, TEXT) in svg
+    assert_text_inside(svg, right=127, bottom=71)
 
 
 def test_render_languages_empty():

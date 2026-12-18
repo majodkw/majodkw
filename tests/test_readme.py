@@ -66,22 +66,26 @@ def test_no_employer_strings():
         assert s not in low
 
 
-def test_todos_live_inside_html_comments():
-    assert "TODO(majo)" in README
-    assert "TODO(majo)" not in _without_comments(README)
-    for c in re.findall(r"<!--(.*?)-->", README, flags=re.S):
-        if "TODO(majo)" in c:
-            assert c.lstrip().startswith("TODO(majo)")
+def test_no_open_todos_left():
+    assert "TODO" not in README
 
 
-def test_filled_buttons_render_and_email_stays_commented():
+def test_all_buttons_render_with_live_links():
     visible = _without_comments(README)
-    assert "btn-email" not in visible
     for name, url in (("btn-linkedin", "https://www.linkedin.com/in/majodkw/"),
+                      ("btn-email", "mailto:majodkw@gmail.com"),
                       ("btn-spotify", "https://open.spotify.com/user/monokuma"),
                       ("btn-steam", "https://steamcommunity.com/profiles/76561199018422557/")):
-        assert name in visible
         assert f'<a href="{url}"><img src="assets/{name}.svg"' in visible
+
+
+def test_paper_link_sits_right_under_the_quest_log():
+    visible = _without_comments(README)
+    quests = visible.index('src="assets/quests.svg"')
+    link = visible.index('📄 <a href="https://ieeexplore.ieee.org/document/11476672">read the paper (IEEE)</a>')
+    assert quests < link
+    between = visible[quests:link]
+    assert "<img" not in between and between.count('<p align="center">') == 1
 
 
 def test_button_widths_match_svg_native_width():
@@ -95,8 +99,12 @@ def test_button_widths_match_svg_native_width():
 def test_research_numbers_in_quests_alt():
     (img,) = [i for i in _imgs() if i["src"].endswith("quests.svg")]
     for s in ("2,000 sensors in 67.6 s", "0.014 s per sensor", "1 s confirmation",
-              "1.2×10⁻⁵", "60% lower latency"):
+              "1.2×10⁻⁵", "60% lower latency",
+              "accepted for publication in SN Computer Science (Springer Nature, Q2)",
+              "From Sensing to Signal Actuation: A Multi-Rate System for Adaptive Urban Traffic Control",
+              "first author"):
         assert s in img["alt"]
+    assert "published" not in img["alt"].lower()
 
 
 def test_brewing_info_is_a_real_code_block():

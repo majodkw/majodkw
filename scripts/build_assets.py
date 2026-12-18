@@ -158,13 +158,13 @@ INTRO_LINES = [
 def build_intro() -> str:
     h = 72
     face = SPRITES["face"]
-    fw, fh = len(face[0]) * 2, len(face) * 2
-    frame_w, frame_h = fw + 8, fh + 10
+    fw, fh = len(face[0]), len(face)
+    frame_w, frame_h = fw + 6, fh + 6
     fx, fy = 7, (h - frame_h) // 2
     col = fx + frame_w + 6
     parts = [
         window(fx, fy, frame_w, frame_h, MATCHA, PALETTE["D"]),
-        sprite(face, PALETTE, fx + 4, fy + frame_h - 3 - fh, 2),
+        sprite(face, PALETTE, fx + 3, fy + 3),
         text("MAJO", col, 7, RED_SOFT),
     ]
     for i, (line, color) in enumerate(INTRO_LINES):
@@ -186,6 +186,10 @@ MAIN_LINES = [
     ("<$0.000012/report · >60% lower latency", GOLD),
 ]
 DONE = ("thesis done", "✓", "· CONACYT project ongoing")
+ACCEPTED = "★ ACCEPTED: 1st author · Springer Nature (Q2)"
+PAPER = ("accepted for publication in SN Computer Science "
+         "(Springer Nature, Q2): From Sensing to Signal Actuation: "
+         "A Multi-Rate System for Adaptive Urban Traffic Control")
 SIDE_QUESTS = [
     "SIDE: ERP dashboards, KPIs & reports",
     "SIDE: newspaper CMS analytics",
@@ -195,7 +199,7 @@ LOCKED = "???: next to bloom..."
 
 
 def build_quests() -> str:
-    h = 126
+    h = 136
     col = LEFT + 10
     parts = [
         text("QUEST LOG", LEFT, 7, MATCHA),
@@ -214,6 +218,8 @@ def build_quests() -> str:
     parts.append(sprite(CHECK, PALETTE, x, y + 2))
     x += len(CHECK[0]) + 4
     parts.append(text(DONE[2], x, y, MATCHA))
+    y += 10
+    parts.append(text(ACCEPTED, col, y, GOLD))
     y += 15
     for quest in SIDE_QUESTS:
         parts.append(sprite(SPRITES["heart"], PALETTE, LEFT, y + 1))
@@ -223,7 +229,8 @@ def build_quests() -> str:
     parts.append(_rect(LEFT + 2, y + 3, 3, 2, PAGE_BG))
     parts.append(text(LOCKED, col, y, DIM))
     title = " ".join(
-        ["QUEST LOG:", "★", MAIN_QUEST, *(line for line, _ in MAIN_LINES), " ".join(DONE)]
+        ["QUEST LOG:", "★", MAIN_QUEST, *(line for line, _ in MAIN_LINES), " ".join(DONE),
+         f"{ACCEPTED} ({PAPER})"]
         + [f"♥ {q}" for q in SIDE_QUESTS] + [LOCKED]
     )
     return canvas(W, h, panel(W, h, MATCHA, "".join(parts)), SCALE, title)

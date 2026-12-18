@@ -10,18 +10,19 @@
   <a href="https://www.linkedin.com/in/majodkw/"><img src="assets/btn-linkedin.svg" width="201" alt="LinkedIn: majodkw"></a>
   <a href="https://open.spotify.com/user/monokuma"><img src="assets/btn-spotify.svg" width="183" alt="Spotify profile"></a>
   <a href="https://steamcommunity.com/profiles/76561199018422557/"><img src="assets/btn-steam.svg" width="147" alt="Steam profile"></a>
-  <!-- TODO(majo): EMAIL button. Do you want your email public on your profile? If yes, give me the address and uncomment this link:
-  <a href="mailto:TODO"><img src="assets/btn-email.svg" width="147" alt="Email me"></a>
-  -->
+  <a href="mailto:majodkw@gmail.com"><img src="assets/btn-email.svg" width="147" alt="Email me: majodkw@gmail.com"></a>
 </p>
 
 <p align="center">
   <img src="assets/divider.svg" width="100%" alt="Divider: grass and flowers">
 </p>
 
-<!-- TODO(majo): is your conference paper publicly available? If yes, send the link and I will add it under the quest log; if not, leave this as is. -->
 <p align="center">
-  <img src="assets/quests.svg" width="100%" alt="Quest log. MAIN quest: decentralized traffic lights, with SUMO, fuzzy logic, PSO and BlockDAG. 2,000 sensors in 67.6 s (about 0.014 s per sensor), about 1 s confirmation, less than $1.2×10⁻⁵ USD per report, more than 60% lower latency. Thesis done, CONACYT project ongoing. SIDE quests: ERP dashboards, KPIs and reports; newspaper CMS analytics; face recognition with YOLO and AdaFace. Locked quest: next to bloom.">
+  <img src="assets/quests.svg" width="100%" alt="Quest log. MAIN quest: decentralized traffic lights, with SUMO, fuzzy logic, PSO and BlockDAG. 2,000 sensors in 67.6 s (about 0.014 s per sensor), about 1 s confirmation, less than $1.2×10⁻⁵ USD per report, more than 60% lower latency. Thesis done, CONACYT project ongoing. Achievement: first author of a paper accepted for publication in SN Computer Science (Springer Nature, Q2), “From Sensing to Signal Actuation: A Multi-Rate System for Adaptive Urban Traffic Control”. SIDE quests: ERP dashboards, KPIs and reports; newspaper CMS analytics; face recognition with YOLO and AdaFace. Locked quest: next to bloom.">
+</p>
+
+<p align="center">
+  📄 <a href="https://ieeexplore.ieee.org/document/11476672">read the paper (IEEE)</a>
 </p>
 
 ### 🫖 brewing info
