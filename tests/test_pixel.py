@@ -6,6 +6,7 @@ from PIL import Image
 from garden.font import GLYPHS, HEIGHT
 from garden.palette import CARD_BG, PAGE_BG, RED
 from garden.pixel import (
+    SPRITE_PALETTES,
     PALETTE,
     SPRITES,
     canvas,
@@ -94,9 +95,10 @@ def test_all_sprites_use_known_palette_letters_and_are_rectangular():
              "star", "sprout", "bud", "tulip", "bloom", "face"}
     assert names <= set(SPRITES)
     for name, rows in SPRITES.items():
+        pal = SPRITE_PALETTES.get(name, PALETTE)
         assert len({len(r) for r in rows}) == 1, name
-        assert set("".join(rows)) <= set(PALETTE) | {"."}, name
-        parse(sprite(rows, PALETTE, 0, 0, 2))
+        assert set("".join(rows)) <= set(pal) | {"."}, name
+        parse(sprite(rows, pal, 0, 0, 2))
 
 
 def test_window_has_shadow_border_inner_line_fill_and_corner_notches():

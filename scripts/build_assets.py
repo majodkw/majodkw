@@ -16,7 +16,7 @@ from garden.palette import (  # noqa: E402
     MATCHA, MATCHA_DARK, MIKU, PAGE_BG, PINK, RED, RED_SOFT,
 )
 from garden.pixel import (  # noqa: E402
-    PALETTE, SPRITES, canvas, panel, sprite, text, text_width, window,
+    FACE_PALETTE, PALETTE, SPRITES, canvas, panel, sprite, text, text_width, window,
 )
 
 W = 270                  # full-width scene, shown at 810px
@@ -159,12 +159,13 @@ def build_intro() -> str:
     h = 72
     face = SPRITES["face"]
     fw, fh = len(face[0]), len(face)
-    frame_w, frame_h = fw + 6, fh + 6
+    k = 2  # portrait scale
+    frame_w, frame_h = fw * k + 6, fh * k + 6
     fx, fy = 7, (h - frame_h) // 2
-    col = fx + frame_w + 6
+    col = fx + frame_w + 4
     parts = [
         window(fx, fy, frame_w, frame_h, MATCHA, PALETTE["D"]),
-        sprite(face, PALETTE, fx + 3, fy + 3),
+        sprite(face, FACE_PALETTE, fx + 3, fy + 3, k),
         text("MAJO", col, 7, RED_SOFT),
     ]
     for i, (line, color) in enumerate(INTRO_LINES):

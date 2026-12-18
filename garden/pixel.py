@@ -35,13 +35,6 @@ PALETTE: dict[str, str] = {
     "Y": "#FFD166",
     "L": "#6E7681",
     "T": "#7A1D2C",   # wine
-    # portrait: warm tan skin, cherry-cola hair
-    "t": "#C68B59",   # tan
-    "n": "#A86F45",   # tan shade
-    "e": "#D9776A",   # blush on tan
-    "c": "#4A0E1C",   # cherry cola, dark
-    "C": "#7A1A2E",   # cherry cola
-    "H": "#B3263F",   # cherry gloss
 }
 
 _FALLBACK_W = 7  # advance-less width of one character without a glyph
@@ -268,44 +261,38 @@ SPRITES: dict[str, list[str]] = {
     "bud": [".GgG.", "GgggG", ".GgG.", "..g..", ".hhh."],
     "tulip": ["R.R.R", "RrRrR", ".RRR.", "..g..", ".hhh."],
     "bloom": [".PRP.", "PRrRP", ".PRP.", "..g..", ".hhh."],
-    # original portrait (1 art pixel = 1 unit): tan skin, wavy cherry-cola hair
-    # past the shoulders, matcha top
+    # chunky portrait (16x14): warm tan, cherry-cola hair, black top, gentle closed smile
     "face": [
-        ".........cccccccccc.........",
-        "......ccCCCCCCCCCCCCcc......",
-        ".....cCCCHHCCCCCCHCCCCc.....",
-        "....cCCHHCCCCCCCCCHHCCCc....",
-        "...cCCHCCCCCCCCCCCCCHCCCc...",
-        "..cCCHCcCCCCCCCCCCCCCcCCCc..",
-        "..cCCccCCCCCCcCCCCCCCCcCCc..",
-        ".cCHHCCCCCCCCCCCCCCCCCCHHCc.",
-        ".cHHCCccCHCCCccCCCHCccCCHHc.",
-        "..cCCcccCCCCcttcCCCCcccCCc..",
-        ".cCccccCCCCcttttcCCCCccccCc.",
-        "ccccccCCcCcttttttcCcCCcccccc",
-        ".cccCCCHcnttttttttncHCCCccc.",
-        "...cCHHCntBWttttBWtnCHHCc...",
-        "....cCCCntBBttttBBtnCCCc....",
-        "...cCCccttBBttttBBttccCCc...",
-        "..cCCcccteetttttteetcccCCc..",
-        ".cCccccCtttttrrtttttCccccCc.",
-        "ccccccCCnttttttttttnCCcccccc",
-        ".cccCCCHcnttttttttncHCCCccc.",
-        "...cCHHCccnnttttnnccCHHCc...",
-        "....cCCCcccCnttnCcccCCCc....",
-        "...cCCccccCCnnnnCCccccCCc...",
-        "..cCCccccCCCnnnnCCCccccCCc..",
-        ".cCccccCCCHGGnnGGHCCCccccCc.",
-        "ccccccCCHGGGGnnGGGGHCCcccccc",
-        ".cccCCCGGGGGGGGGGGGGGCCCccc.",
-        "...cCHHGGGGGGGGGGGGGGHHCc...",
-        "....cCCGGGGGGGGGGGGGGCCc....",
-        "...cCCcGGGGGGGGGGGGGGcCCc...",
-        "..cCCccGGGGGGGGGGGGGGccCCc..",
-        ".ccccccGGGGGGGGGGGGGGcccccc.",
-        "..gGcGGGGGGGGGGGGGGGGGGcGg..",
-        "..gGGGGGGGGGGGGGGGGGGGGGGg..",
-        "..gGGGGGGGGGGGGGGGGGGGGGGg..",
-        "..gGGGGGGGGGGGGGGGGGGGGGGg..",
+        "....HHHHHHHH....",
+        "...HhhhhhhhhH...",
+        "..HhhcchhhhhhH..",
+        "..HhhSSSSSShhH..",
+        "..HhSSSSSSSShH..",
+        ".HhhSBwSSBwShhH.",
+        ".HhhpSSSSSSphhH.",
+        ".HhhSSmSSmSShhH.",
+        ".HhhSSSmmSSShhH.",
+        "HhhH.SSSSSS.HhhH",
+        ".Hhh.KKSSKK.hhH.",
+        "HhhkKKKKKKKKkhhH",
+        ".HhKKKKKKKKKKhH.",
+        "..HKKKKKKKKKKH..",
+        "...KKKKKKKKKK...",
     ],
 }
+
+# The portrait reuses letters the shared PALETTE gives other colours, so it has its own.
+FACE_PALETTE: dict[str, str] = {
+    "H": "#4A0E1C",   # hair outline
+    "h": "#7A1A2E",   # cherry cola hair
+    "c": "#B3263F",   # hair highlight
+    "S": "#DBA77C",   # warm tan skin
+    "B": "#1A0B0B",   # eyes
+    "w": "#FFFFFF",   # eye shine
+    "p": "#E8867A",   # blush
+    "m": "#A8443C",   # mouth
+    "K": "#141414",   # black top
+    "k": "#3A3A3A",   # shoulder sheen
+}
+
+SPRITE_PALETTES: dict[str, dict[str, str]] = {"face": FACE_PALETTE}

@@ -129,7 +129,7 @@ def test_intro_portrait_frame_leaves_the_text_column_clear():
     root = ET.fromstring(build_intro())
     texts = [r for g in root.iter(f"{SVG_NS}g") if g.get("fill") for r in g.findall(f"{SVG_NS}rect")]
     text_left = min(int(r.get("x")) for r in texts)
-    portrait = [r for r in root.iter(f"{SVG_NS}rect") if r.get("fill") == "#C68B59"]
+    portrait = [r for r in root.iter(f"{SVG_NS}rect") if r.get("fill") == "#DBA77C"]
     assert portrait, "portrait uses the tan skin tone"
     assert max(int(r.get("x")) + int(r.get("width")) for r in portrait) < text_left
 
