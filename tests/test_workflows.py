@@ -16,7 +16,6 @@ def test_both_workflows_common_settings():
         assert "contents: write" in t
         assert "pip install -r requirements.txt" in t
         assert "workflow_dispatch" in t
-        assert "git pull --rebase" in t
 
 
 def test_daily():
@@ -40,3 +39,20 @@ def test_setup_md():
     assert "127.0.0.1:8888/callback" in t
     assert "180 days" in t
     assert "localhost:8888" not in t
+
+
+def test_output_branch_script_is_strict():
+    s = read(ROOT / "scripts" / "output_branch.sh")
+    assert "set -euo pipefail" in s
+    assert "|| true" not in s
+    assert "-eq 2" in s  # only exit code 2 means "branch absent"
+    assert "git pull --rebase origin output" in s
+
+
+def test_workflows_use_shared_script_without_swallowing_errors():
+    for name in ("garden-daily.yml", "garden-hourly.yml"):
+        t = read(WF / name)
+        assert "scripts/output_branch.sh checkout" in t
+        assert "scripts/output_branch.sh publish" in t
+        assert "|| true" not in t
+        assert "ls-remote" not in t
