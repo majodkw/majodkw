@@ -74,12 +74,22 @@ def test_todos_live_inside_html_comments():
             assert c.lstrip().startswith("TODO(majo)")
 
 
-def test_unfilled_buttons_do_not_render():
+def test_filled_buttons_render_and_email_stays_commented():
     visible = _without_comments(README)
-    for name in ("btn-email", "btn-spotify", "btn-steam"):
-        assert name not in visible
-    assert "btn-linkedin" in visible
-    assert "https://www.linkedin.com/in/majodkw/" in visible
+    assert "btn-email" not in visible
+    for name, url in (("btn-linkedin", "https://www.linkedin.com/in/majodkw/"),
+                      ("btn-spotify", "https://open.spotify.com/user/monokuma"),
+                      ("btn-steam", "https://steamcommunity.com/profiles/76561199018422557/")):
+        assert name in visible
+        assert f'<a href="{url}"><img src="assets/{name}.svg"' in visible
+
+
+def test_button_widths_match_svg_native_width():
+    refs = re.findall(r'<img src="assets/(btn-[\w-]+\.svg)" width="(\d+)"', README)
+    assert len(refs) == 4
+    for name, width in refs:
+        native = re.search(r'<svg[^>]*? width="(\d+)"', (REPO / "assets" / name).read_text()).group(1)
+        assert width == native, f"{name}: {width} != {native}"
 
 
 def test_research_numbers_in_quests_alt():

@@ -7,15 +7,11 @@
 </p>
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/majodkw/"><img src="assets/btn-linkedin.svg" width="147" alt="LinkedIn: majodkw"></a>
+  <a href="https://www.linkedin.com/in/majodkw/"><img src="assets/btn-linkedin.svg" width="201" alt="LinkedIn: majodkw"></a>
+  <a href="https://open.spotify.com/user/monokuma"><img src="assets/btn-spotify.svg" width="183" alt="Spotify profile"></a>
+  <a href="https://steamcommunity.com/profiles/76561199018422557/"><img src="assets/btn-steam.svg" width="147" alt="Steam profile"></a>
   <!-- TODO(majo): EMAIL button. Do you want your email public on your profile? If yes, give me the address and uncomment this link:
-  <a href="mailto:TODO"><img src="assets/btn-email.svg" width="120" alt="Email me"></a>
-  -->
-  <!-- TODO(majo): SPOTIFY button. Send your Spotify profile URL (Spotify > Profile > ... > Share > Copy link to profile), then uncomment:
-  <a href="https://open.spotify.com/user/TODO"><img src="assets/btn-spotify.svg" width="147" alt="Spotify profile"></a>
-  -->
-  <!-- TODO(majo): STEAM button. Send your Steam profile URL (and keep game details public), then uncomment:
-  <a href="https://steamcommunity.com/id/TODO"><img src="assets/btn-steam.svg" width="132" alt="Steam profile"></a>
+  <a href="mailto:TODO"><img src="assets/btn-email.svg" width="147" alt="Email me"></a>
   -->
 </p>
 
