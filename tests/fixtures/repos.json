@@ -1,0 +1,78 @@
+{
+ "data": {
+  "user": {
+   "repositories": {
+    "nodes": [
+     {
+      "name": "a",
+      "isFork": false,
+      "languages": {
+       "edges": [
+        {
+         "size": 6000,
+         "node": {
+          "name": "Python"
+         }
+        },
+        {
+         "size": 500,
+         "node": {
+          "name": "HTML"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "b",
+      "isFork": false,
+      "languages": {
+       "edges": [
+        {
+         "size": 3000,
+         "node": {
+          "name": "Python"
+         }
+        },
+        {
+         "size": 1500,
+         "node": {
+          "name": "TypeScript"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "forked",
+      "isFork": true,
+      "languages": {
+       "edges": [
+        {
+         "size": 999999,
+         "node": {
+          "name": "Rust"
+         }
+        }
+       ]
+      }
+     },
+     {
+      "name": "c",
+      "isFork": false,
+      "languages": {
+       "edges": [
+        {
+         "size": 800,
+         "node": {
+          "name": "C++"
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ }
+}
