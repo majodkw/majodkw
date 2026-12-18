@@ -1,0 +1,62 @@
+name: Garden daily
+
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: garden-output
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out output branch into dist/
+        run: |
+          if git ls-remote --exit-code --heads origin output >/dev/null 2>&1; then
+            git fetch origin output
+            git worktree add dist origin/output
+            git -C dist checkout -B output origin/output
+          else
+            git worktree add --detach dist
+            git -C dist checkout --orphan output
+            git -C dist rm -rf . >/dev/null 2>&1 || true
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Snake
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: dist/caterpillar.svg?color_snake=#A3C585&color_dots=#161b22,#3d5229,#5b7f3a,#a3c585,#ff4d6d
+
+      - name: Build cards
+        run: python -m garden daily stats --out dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GARDEN_LOGIN: ${{ github.repository_owner }}
+
+      - name: Commit and push
+        working-directory: dist
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if [ -n "$(git status --porcelain)" ]; then
+            git commit -m "chore: update garden (daily)"
+            git pull --rebase origin output || true
+            git push origin HEAD:output
+          fi
