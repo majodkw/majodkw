@@ -207,3 +207,10 @@ def test_http_fetch_bytes_and_errors(monkeypatch):
         http.request_json("https://x.test/a")
     with pytest.raises(urllib.error.HTTPError):
         http.fetch_bytes("https://x.test/a")
+
+
+def test_top_languages_never_shows_tex():
+    from garden.stats import top_languages
+    shown = top_languages({"TeX": 900, "Python": 300, "TypeScript": 100})
+    assert [name for name, _ in shown] == ["Python", "TypeScript"]
+    assert round(sum(p for _, p in shown)) == 100

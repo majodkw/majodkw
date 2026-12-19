@@ -42,9 +42,13 @@ def commits_last_7d(days: list[tuple[date, int]], today: date) -> int:
     return sum(c for d, c in days if start <= d <= today)
 
 
+HIDDEN_LANGUAGES = {"TeX"}  # thesis typesetting, not a language Majo codes in
+
+
 def top_languages(bytes_by_lang: dict[str, int], n: int = 5) -> list[tuple[str, float]]:
-    """Top n languages as percentages of the shown total (sums to 100)."""
-    top = sorted(bytes_by_lang.items(), key=lambda kv: (-kv[1], kv[0]))[:n]
+    """Top n languages (minus HIDDEN_LANGUAGES) as percentages of the shown total (sums to 100)."""
+    shown = {k: v for k, v in bytes_by_lang.items() if k not in HIDDEN_LANGUAGES}
+    top = sorted(shown.items(), key=lambda kv: (-kv[1], kv[0]))[:n]
     total = sum(size for _, size in top)
     if total <= 0:
         return []

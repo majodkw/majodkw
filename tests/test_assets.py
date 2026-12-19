@@ -137,8 +137,9 @@ def test_intro_portrait_frame_leaves_the_text_column_clear():
 def test_inventory_names_every_tool():
     title = _title("inventory.svg")
     for s in ("Python", "TypeScript", "JavaScript", "PostgreSQL", "Docker",
-              "Odoo", "SUMO", "YOLO", "LaTeX", "Gemini"):
+              "Odoo", "SUMO", "YOLO", "Gemini"):
         assert s in title
+    assert "latex" not in title.lower() and "TEX" not in _text("inventory.svg")
 
 
 def test_shelf_names_every_game():

@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/inventory.svg" width="100%" alt="Inventory: Python, TypeScript, JavaScript, PostgreSQL, Docker, Odoo, SUMO, YOLO, LaTeX, Gemini">
+  <img src="assets/inventory.svg" width="100%" alt="Inventory: Python, TypeScript, JavaScript, PostgreSQL, Docker, Odoo, SUMO, YOLO, Gemini">
 </p>
 
 <p align="center">

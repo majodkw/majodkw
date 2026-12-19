@@ -243,21 +243,26 @@ ITEMS = [
     ("JS", "JavaScript", GOLD), ("SQL", "PostgreSQL", PINK),
     ("DKR", "Docker", MIKU), ("ODOO", "Odoo", MATCHA),
     ("SUMO", "SUMO", RED_SOFT), ("YOLO", "YOLO", MATCHA),
-    ("TEX", "LaTeX", LABEL), ("AI", "Gemini", RED_SOFT),
+    ("AI", "Gemini", RED_SOFT),
 ]
+
+
+SLOTS = 10
 
 
 def build_inventory() -> str:
     h = 70
     slot_w, slot_h, gap = 46, 20, 6
     parts = [text("INVENTORY", LEFT, 7, RED_SOFT)]
-    count = f"{len(ITEMS)}/{len(ITEMS)}"
+    count = f"{len(ITEMS)}/{SLOTS}"
     parts.append(text(count, RIGHT - text_width(count), 7, MUTED))
-    for i, (short, _, color) in enumerate(ITEMS):
+    for i in range(SLOTS):  # spare slots stay empty, like a real inventory
         sx = LEFT + (i % 5) * (slot_w + gap)
         sy = 19 + (i // 5) * (slot_h + 4)
         parts.append(window(sx, sy, slot_w, slot_h, PALETTE["h"], PALETTE["D"]))
-        parts.append(_centered(short, sy + 7, color, 1, sx, sx + slot_w))
+        if i < len(ITEMS):
+            short, _, color = ITEMS[i]
+            parts.append(_centered(short, sy + 7, color, 1, sx, sx + slot_w))
     title = "INVENTORY: " + ", ".join(name for _, name, _ in ITEMS)
     return canvas(W, h, panel(W, h, RED, "".join(parts)), SCALE, title)
 
