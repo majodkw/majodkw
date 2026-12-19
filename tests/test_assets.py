@@ -108,7 +108,7 @@ def test_quests_have_the_research_numbers_and_no_employers():
               "thesis done ✓ · CONACYT project ongoing",
               "SIDE: ERP dashboards, KPIs & reports",
               "SIDE: newspaper CMS analytics",
-              "SIDE: face recognition (YOLO + AdaFace)",
+              "SIDE: face recognition (AdaFace)",
               "???: next to bloom...",
               "★ ACCEPTED: 1st author · Springer Nature (Q2)",
               "accepted for publication in SN Computer Science (Springer Nature, Q2)",
@@ -136,10 +136,11 @@ def test_intro_portrait_frame_leaves_the_text_column_clear():
 
 def test_inventory_names_every_tool():
     title = _title("inventory.svg")
-    for s in ("Python", "TypeScript", "JavaScript", "PostgreSQL", "Docker",
-              "Odoo", "SUMO", "YOLO", "Gemini"):
+    for s in ("Python", "TypeScript", "JavaScript", "React & React Native", "Tailwind CSS",
+              "PostgreSQL", "FastAPI", "Flask", "Docker", "Java"):
         assert s in title
-    assert "latex" not in title.lower() and "TEX" not in _text("inventory.svg")
+    for gone in ("latex", "yolo", "sumo"):
+        assert gone not in title.lower()
 
 
 def test_shelf_names_every_game():

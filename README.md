@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/quests.svg" width="100%" alt="Quest log. MAIN quest: decentralized traffic lights, with SUMO, fuzzy logic, PSO and BlockDAG. 2,000 sensors in 67.6 s (about 0.014 s per sensor), about 1 s confirmation, less than $1.2×10⁻⁵ USD per report, more than 60% lower latency. Thesis done, CONACYT project ongoing. Achievement: first author of a paper accepted for publication in SN Computer Science (Springer Nature, Q2), “From Sensing to Signal Actuation: A Multi-Rate System for Adaptive Urban Traffic Control”. SIDE quests: ERP dashboards, KPIs and reports; newspaper CMS analytics; face recognition with YOLO and AdaFace. Locked quest: next to bloom.">
+  <img src="assets/quests.svg" width="100%" alt="Quest log. MAIN quest: decentralized traffic lights, with SUMO, fuzzy logic, PSO and BlockDAG. 2,000 sensors in 67.6 s (about 0.014 s per sensor), about 1 s confirmation, less than $1.2×10⁻⁵ USD per report, more than 60% lower latency. Thesis done, CONACYT project ongoing. Achievement: first author of a paper accepted for publication in SN Computer Science (Springer Nature, Q2), “From Sensing to Signal Actuation: A Multi-Rate System for Adaptive Urban Traffic Control”. SIDE quests: ERP dashboards, KPIs and reports; newspaper CMS analytics; face recognition with AdaFace. Locked quest: next to bloom.">
 </p>
 
 <p align="center">
@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/inventory.svg" width="100%" alt="Inventory: Python, TypeScript, JavaScript, PostgreSQL, Docker, Odoo, SUMO, YOLO, Gemini">
+  <img src="assets/inventory.svg" width="100%" alt="Inventory: Python, TypeScript, JavaScript, React and React Native, Tailwind CSS, PostgreSQL, FastAPI, Flask, Docker, Java">
 </p>
 
 <p align="center">

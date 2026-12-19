@@ -193,7 +193,7 @@ PAPER = ("accepted for publication in SN Computer Science "
 SIDE_QUESTS = [
     "SIDE: ERP dashboards, KPIs & reports",
     "SIDE: newspaper CMS analytics",
-    "SIDE: face recognition (YOLO + AdaFace)",
+    "SIDE: face recognition (AdaFace)",
 ]
 LOCKED = "???: next to bloom..."
 
@@ -240,10 +240,10 @@ def build_quests() -> str:
 
 ITEMS = [
     ("PY", "Python", RED), ("TS", "TypeScript", TEXT),
-    ("JS", "JavaScript", GOLD), ("SQL", "PostgreSQL", PINK),
-    ("DKR", "Docker", MIKU), ("ODOO", "Odoo", MATCHA),
-    ("SUMO", "SUMO", RED_SOFT), ("YOLO", "YOLO", MATCHA),
-    ("AI", "Gemini", RED_SOFT),
+    ("JS", "JavaScript", GOLD), ("REACT", "React & React Native", MIKU),
+    ("TAILWND", "Tailwind CSS", MATCHA), ("SQL", "PostgreSQL", PINK),
+    ("FASTAPI", "FastAPI", MATCHA), ("FLASK", "Flask", TEXT),
+    ("DKR", "Docker", MIKU), ("JAVA", "Java", RED_SOFT),
 ]
 
 
