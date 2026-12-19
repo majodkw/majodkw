@@ -193,13 +193,12 @@ PAPER = ("accepted for publication in SN Computer Science "
 SIDE_QUESTS = [
     "SIDE: ERP dashboards, KPIs & reports",
     "SIDE: newspaper CMS analytics",
-    "SIDE: face recognition (AdaFace)",
 ]
 LOCKED = "???: next to bloom..."
 
 
 def build_quests() -> str:
-    h = 136
+    h = 124
     col = LEFT + 10
     parts = [
         text("QUEST LOG", LEFT, 7, MATCHA),

@@ -108,13 +108,13 @@ def test_quests_have_the_research_numbers_and_no_employers():
               "thesis done ✓ · CONACYT project ongoing",
               "SIDE: ERP dashboards, KPIs & reports",
               "SIDE: newspaper CMS analytics",
-              "SIDE: face recognition (AdaFace)",
               "???: next to bloom...",
               "★ ACCEPTED: 1st author · Springer Nature (Q2)",
               "accepted for publication in SN Computer Science (Springer Nature, Q2)",
               "From Sensing to Signal Actuation: A Multi-Rate System for Adaptive Urban Traffic Control"):
         assert s in title
     assert "PUBLISHED" not in title.upper()
+    assert "face recognition" not in title.lower()
     assert "5dias" not in _text("quests.svg").lower()
 
 
