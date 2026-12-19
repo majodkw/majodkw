@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://www.linkedin.com/in/majodkw/"><img src="assets/btn-linkedin.svg" width="201" alt="LinkedIn: majodkw"></a>
-  <a href="https://open.spotify.com/user/monokuma"><img src="assets/btn-spotify.svg" width="183" alt="Spotify profile"></a>
+  <a href="https://open.spotify.com/user/monokuma!"><img src="assets/btn-spotify.svg" width="183" alt="Spotify profile"></a>
   <a href="https://steamcommunity.com/profiles/76561199018422557/"><img src="assets/btn-steam.svg" width="147" alt="Steam profile"></a>
   <a href="mailto:majodkw@gmail.com"><img src="assets/btn-email.svg" width="147" alt="Email me: majodkw@gmail.com"></a>
 </p>

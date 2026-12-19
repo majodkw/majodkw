@@ -74,7 +74,7 @@ def test_all_buttons_render_with_live_links():
     visible = _without_comments(README)
     for name, url in (("btn-linkedin", "https://www.linkedin.com/in/majodkw/"),
                       ("btn-email", "mailto:majodkw@gmail.com"),
-                      ("btn-spotify", "https://open.spotify.com/user/monokuma"),
+                      ("btn-spotify", "https://open.spotify.com/user/monokuma!"),
                       ("btn-steam", "https://steamcommunity.com/profiles/76561199018422557/")):
         assert f'<a href="{url}"><img src="assets/{name}.svg"' in visible
 
