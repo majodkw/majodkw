@@ -103,8 +103,8 @@ def test_quests_have_the_research_numbers_and_no_employers():
     title = _title("quests.svg")
     for s in ("QUEST LOG", "MAIN: decentralized traffic lights",
               "SUMO + fuzzy logic + PSO + BlockDAG",
-              "2000 sensors in 67.6s · ~1s confirms",
-              "<$0.000012/report · >60% lower latency",
+              "2000 sensors in 67.6s · ~3.5s confirms",
+              "<$0.00002/report · won 140/180 sims",
               "thesis done ✓ · CONACYT project ongoing",
               "SIDE: ERP dashboards, KPIs & reports",
               "SIDE: newspaper CMS analytics",

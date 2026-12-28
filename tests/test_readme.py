@@ -99,8 +99,8 @@ def test_button_widths_match_svg_native_width():
 
 def test_research_numbers_in_quests_alt():
     (img,) = [i for i in _imgs() if i["src"].endswith("quests.svg")]
-    for s in ("2,000 sensors in 67.6 s", "0.014 s per sensor", "1 s confirmation",
-              "1.2×10⁻⁵", "60% lower latency",
+    for s in ("2,000 sensors in 67.6 s", "0.034 s per sensor", "3.5 s confirmation",
+              "$2×10⁻⁵", "140 of 180 paired simulations",
               "accepted for publication in SN Computer Science (Springer Nature, Q2)",
               "From Sensing to Signal Actuation: A Multi-Rate System for Adaptive Urban Traffic Control",
               "first author"):

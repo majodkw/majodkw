@@ -182,8 +182,8 @@ def build_intro() -> str:
 MAIN_QUEST = "MAIN: decentralized traffic lights"
 MAIN_LINES = [
     ("SUMO + fuzzy logic + PSO + BlockDAG", LABEL),
-    ("2000 sensors in 67.6s · ~1s confirms", GOLD),
-    ("<$0.000012/report · >60% lower latency", GOLD),
+    ("2000 sensors in 67.6s · ~3.5s confirms", GOLD),
+    ("<$0.00002/report · won 140/180 sims", GOLD),
 ]
 DONE = ("thesis done", "✓", "· CONACYT project ongoing")
 ACCEPTED = "★ ACCEPTED: 1st author · Springer Nature (Q2)"
